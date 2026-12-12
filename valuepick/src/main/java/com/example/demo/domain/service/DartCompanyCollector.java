@@ -40,7 +40,8 @@ public class DartCompanyCollector {
     @Value("${stock.api.key}")
     private String stockApiKey;
 
-    private static final String KRX_LISTED_URL = "https://apis.data.go.kr/1160100/service/GetKrxListedInfoService/getItemInfo";
+    // 구 경로(/service/GetKrxListedInfoService/getItemInfo)는 폐기됨(NO_OPENAPI_SERVICE_ERROR) → V2로 전환
+    private static final String KRX_LISTED_URL = "https://apis.data.go.kr/1160100/GetKrxListedInfoService_V2/getItemInfo_V2";
 
     // KSIC(한국표준산업분류) 10차 개정 중분류(2자리) 코드→업종명 매핑
     // induty_code는 회사마다 3~5자리로 등록 깊이가 달라서, 항상 동일한 레벨인 앞 2자리(중분류)만 잘라서 사용

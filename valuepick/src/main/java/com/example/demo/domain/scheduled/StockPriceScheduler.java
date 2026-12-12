@@ -53,6 +53,13 @@ public class StockPriceScheduler {
             LocalDate cutoff = LocalDate.now().minusDays(7);
             LocalDate oneMonthAgo = baseDate.minusMonths(1);
             LocalDate twelveMonthsAgo = baseDate.minusMonths(12);
+
+            // 최근 7일 내 수집된 주가가 없으면 수집이 실패 중인 것 → 삭제하면 남은 데이터까지 전부 사라지므로 건너뜀
+            if (!stockPriceRepository.existsByBasDtGreaterThanEqual(cutoff)) {
+                log.error("[StockPriceScheduler] cutoff({}) 이후 주가 데이터가 없어 삭제를 건너뜀 - 주가 수집 실패 여부 확인 필요", cutoff);
+                return;
+            }
+
             log.info("[StockPriceScheduler] 7일 이전 주가 삭제 - cutoff={}", cutoff);
             stockPriceRepository.deleteOldExceptMomentumRange(
                     cutoff,
